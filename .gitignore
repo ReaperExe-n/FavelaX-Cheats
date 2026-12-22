@@ -1,3 +1,12 @@
+﻿
+# secrets + server state
+licenses.json
+*.pem
+*.key
+*.crt
+.env
+
+# build output
 build/
 *.exe
 *.dll
@@ -5,8 +14,30 @@ build/
 *.o
 *.pdb
 *.ilk
-*.lib
-*.exp
+
+# local logs
+*.log
+client/build_errors.log
 .DS_Store
-.vscode/ipch/
-.vscode/.browse.VC.db*
+
+# secrets + server state
+licenses.json
+*.pem
+*.key
+*.crt
+.env
+
+# build output
+build/
+*.exe
+*.dll
+*.obj
+*.o
+*.pdb
+*.ilk
+
+# local logs + OS junk
+*.log
+client/build_errors.log
+.DS_Store
+DS_Store
