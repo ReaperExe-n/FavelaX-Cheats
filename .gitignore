@@ -1,0 +1,12 @@
+build/
+*.exe
+*.dll
+*.obj
+*.o
+*.pdb
+*.ilk
+*.lib
+*.exp
+.DS_Store
+.vscode/ipch/
+.vscode/.browse.VC.db*

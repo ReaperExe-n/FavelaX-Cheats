@@ -1,0 +1,77 @@
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+clang++: warning: treating 'c' input as 'c++' when in C++ mode, this behavior is deprecated [-Wdeprecated]
+In file included from client.cpp:4:
+In file included from ../third_party/uWebSockets/src/ClientApp.h:2:
+In file included from ../third_party/uWebSockets/src/WebSocketContext.h:21:
+In file included from ../third_party/uWebSockets/src/WebSocketContextData.h:21:
+In file included from ../third_party/uWebSockets/src/Loop.h:23:
+In file included from ../third_party/uWebSockets/src/LoopData.h:29:
+../third_party/uWebSockets/src/PerMessageDeflate.h:115:36: error: use of undeclared identifier 'malloc'; did you mean 'valloc'?
+  115 |         deflationBuffer = (char *) malloc(LARGE_BUFFER_SIZE);
+      |                                    ^~~~~~
+      |                                    valloc
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.sdk/usr/include/unistd.h:747:34: note: 'valloc' declared here
+  747 | void *_LIBC_SIZE_OR_NULL(__size) valloc(size_t __size); /* __attribute__((malloc, alloc_size(1))) */
+      |                                  ^
+In file included from client.cpp:4:
+In file included from ../third_party/uWebSockets/src/ClientApp.h:2:
+In file included from ../third_party/uWebSockets/src/WebSocketContext.h:21:
+In file included from ../third_party/uWebSockets/src/WebSocketContextData.h:21:
+In file included from ../third_party/uWebSockets/src/Loop.h:23:
+In file included from ../third_party/uWebSockets/src/LoopData.h:29:
+../third_party/uWebSockets/src/PerMessageDeflate.h:116:36: error: use of undeclared identifier 'malloc'; did you mean 'valloc'?
+  116 |         inflationBuffer = (char *) malloc(LARGE_BUFFER_SIZE);
+      |                                    ^~~~~~
+      |                                    valloc
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.sdk/usr/include/unistd.h:747:34: note: 'valloc' declared here
+  747 | void *_LIBC_SIZE_OR_NULL(__size) valloc(size_t __size); /* __attribute__((malloc, alloc_size(1))) */
+      |                                  ^
+In file included from client.cpp:4:
+In file included from ../third_party/uWebSockets/src/ClientApp.h:2:
+In file included from ../third_party/uWebSockets/src/WebSocketContext.h:21:
+In file included from ../third_party/uWebSockets/src/WebSocketContextData.h:21:
+In file included from ../third_party/uWebSockets/src/Loop.h:23:
+In file included from ../third_party/uWebSockets/src/LoopData.h:29:
+../third_party/uWebSockets/src/PerMessageDeflate.h:125:9: error: use of undeclared identifier 'free'
+  125 |         free(deflationBuffer);
+      |         ^~~~
+../third_party/uWebSockets/src/PerMessageDeflate.h:126:9: error: use of undeclared identifier 'free'
+  126 |         free(inflationBuffer);
+      |         ^~~~
+client.cpp:13:10: fatal error: 'openssl/hmac.h' file not found
+   13 | #include <openssl/hmac.h>
+      |          ^~~~~~~~~~~~~~~~
+5 errors generated.
+../third_party/uWebSockets/uSockets/src/loop.c:28:27: error: assigning to 'char *' from incompatible type 'void *'
+   28 |     loop->data.recv_buf = malloc(LIBUS_RECV_BUFFER_LENGTH + LIBUS_RECV_BUFFER_PADDING * 2);
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+../third_party/uWebSockets/uSockets/src/bsd.c:237:43: error: cannot initialize a variable of type 'struct us_internal_udp_packet_buffer *' with an rvalue of type 'void *'
+  237 |     struct us_internal_udp_packet_buffer *b = malloc(sizeof(struct us_internal_udp_packet_buffer) + LIBUS_UDP_MAX_SIZE * LIBUS_UDP_MAX_NUM);
+      |                                           ^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+../third_party/uWebSockets/uSockets/src/context.c:215:33: error: cannot initialize a variable of type 'struct us_socket_context_t *' with an rvalue of type 'void *'
+  215 |     struct us_socket_context_t *context = malloc(sizeof(struct us_socket_context_t) + context_ext_size);
+      |                                 ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+../third_party/uWebSockets/uSockets/src/eventing/epoll_kqueue.c:47:12: error: cannot initialize return object of type 'struct us_poll_t *' with an rvalue of type 'void *'
+   47 |     return malloc(sizeof(struct us_poll_t) + ext_size);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../third_party/uWebSockets/uSockets/src/eventing/epoll_kqueue.c:208:23: error: cannot initialize a variable of type 'struct us_poll_t *' with an rvalue of type 'void *'
+  208 |     struct us_poll_t *new_p = realloc(p, sizeof(struct us_poll_t) + ext_size);
+      |                       ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../third_party/uWebSockets/uSockets/src/eventing/epoll_kqueue.c:306:36: error: cannot initialize a variable of type 'struct us_internal_callback_t *' with an rvalue of type 'void *'
+  306 |     struct us_internal_callback_t *cb = malloc(sizeof(struct us_internal_callback_t) + ext_size);
+      |                                    ^    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../third_party/uWebSockets/uSockets/src/eventing/epoll_kqueue.c:412:36: error: cannot initialize a variable of type 'struct us_internal_callback_t *' with an rvalue of type 'void *'
+  412 |     struct us_internal_callback_t *cb = malloc(sizeof(struct us_internal_callback_t) + ext_size);
+      |                                    ^    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+4 errors generated.

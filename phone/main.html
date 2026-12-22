@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d10">
+<title>reaper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>reaper <span class="accent">control</span></h1>
+  <div class="status-pill" id="conn-pill">
+    <span class="dot" id="dot"></span>
+    <span class="label" id="conn-label">Offline</span>
+    <span class="meta" id="conn-meta">—</span>
+  </div>
+</header>
+
+<div class="notice" id="notice">
+  <button class="x" id="notice-x">×</button>
+  <div class="title">reaper v1.0</div>
+  Always keep the PC client running before sending commands.<br>
+  Commands sent with no PC connected will be dropped by the relay.
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">ESP</div>
+    <div class="card-meta" id="esp-meta">off</div>
+  </div>
+  <div class="card-body">
+    <div class="toggle-row">
+      <button class="toggle" data-op="esp" data-arg="box">box</button>
+      <button class="toggle" data-op="esp" data-arg="skeleton">skeleton</button>
+      <button class="toggle" data-op="esp" data-arg="name">name</button>
+    </div>
+    <div class="toggle-row">
+      <button class="toggle" data-op="esp" data-arg="hp">health</button>
+      <button class="toggle" data-op="esp" data-arg="line">line</button>
+      <button class="toggle" data-op="esp" data-arg="all_off">clear all</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Aim</div>
+    <div class="card-meta" id="aim-meta">off</div>
+  </div>
+  <div class="card-body">
+    <div class="segmented">
+      <button class="seg" data-op="aim" data-arg="off">off</button>
+      <button class="seg" data-op="aim" data-arg="on">on</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Aim Config</div>
+    <div class="card-meta" id="aimcfg-meta">level: normal</div>
+  </div>
+  <div class="card-body">
+
+    <div class="row">
+      <label class="row-label">level</label>
+      <div class="segmented small">
+        <button class="seg" data-cfg="aim-level" data-val="0">off</button>
+        <button class="seg" data-cfg="aim-level" data-val="1">subtle</button>
+        <button class="seg active" data-cfg="aim-level" data-val="2">normal</button>
+        <button class="seg" data-cfg="aim-level" data-val="3">aggressive</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="row-label">headshot <span class="val" id="hs-val">65%</span></label>
+      <input type="range" id="hs-slider" min="0" max="100" value="65" step="1">
+    </div>
+
+    <div class="row">
+      <label class="row-label">reaction <span class="val" id="rt-val">25 ms</span></label>
+      <input type="range" id="rt-slider" min="5" max="120" value="25" step="1">
+    </div>
+
+    <div class="row">
+      <label class="row-label">FOV <span class="val" id="fov-val">45°</span></label>
+      <input type="range" id="fov-slider" min="5" max="180" value="45" step="1">
+    </div>
+
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Speed</div>
+    <div class="card-meta" id="speedcfg-meta">1.00x</div>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <label class="row-label">multiplier <span class="val" id="spmul-val">1.00x</span></label>
+      <input type="range" id="spmul-slider" min="50" max="300" value="100" step="5">
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">PC Bypass</div>
+    <div class="card-meta" id="pcbypass-meta">idle</div>
+  </div>
+  <div class="card-body">
+    <div class="toggle-row">
+      <button class="toggle" data-op="pcbypass" data-arg="once">wipe now</button>
+      <button class="toggle" data-op="pcbypass" data-arg="continuous">continuous</button>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <label class="row-label">interval <span class="val" id="pcbypass-int">30s</span></label>
+      <input type="range" id="pcbypass-slider" min="5" max="120" value="30" step="5">
+    </div>
+  </div>
+</div>
+
+<div class="card log-card">
+  <div class="card-header">
+    <div class="card-title">Console</div>
+    <button class="clear-btn" id="clear-log">clear</button>
+  </div>
+  <div class="log-body" id="log"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

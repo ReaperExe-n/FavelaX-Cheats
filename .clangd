@@ -1,0 +1,19 @@
+CompileFlags:
+  Compiler: /opt/homebrew/bin/x86_64-w64-mingw32-g++
+  Add:
+    - --target=x86_64-w64-windows-gnu
+    - -std=c++20
+    - -D_WIN32
+    - -D_WIN64
+    - -DUNICODE
+    - -D_UNICODE
+    - -D__MINGW32__
+    - -D__MINGW64__
+    - -Isrc
+    - -I/opt/homebrew/opt/mingw-w64/toolchain-x86_64/x86_64-w64-mingw32/include
+Diagnostics:
+  Suppress:
+    - unused-includes
+    - unknown-pragmas
+Index:
+  Background: Build
